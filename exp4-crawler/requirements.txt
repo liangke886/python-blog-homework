@@ -1,0 +1,5 @@
+requests>=2.28
+beautifulsoup4>=4.11
+pandas>=1.5
+# 进阶挑战（动态渲染方案）额外依赖，按需安装：
+# selenium>=4.10
