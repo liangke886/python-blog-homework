@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-实验四：爬虫开发实验 —— 博客园新闻列表爬虫
+实验五：爬虫开发实验 —— 博客园新闻列表爬虫
 
 目标网站：https://news.cnblogs.com/ （公开新闻列表页，服务端渲染的静态 HTML）
 提取字段：文章标题(title)、发布时间(publish_time)、作者(author)、链接(link)

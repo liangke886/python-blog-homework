@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Python 爬虫开发实验：requests + BeautifulSoup 抓取博客园新闻列表，提取标题、时间、作者、链接并保存为 CSV。">
-  <title>爬虫开发实验｜Python 实验四</title>
+  <title>爬虫开发实验｜Python 实验五</title>
   <style>
     :root {
       --bg: #f3f7f5;
@@ -122,12 +122,12 @@
       <nav class="nav" aria-label="页面导航">
         <a href="#overview">实验概览</a>
         <a href="#results">运行结果</a>
-        <a href="https://github.com/liangke886/python-blog-homework/tree/main/exp4-crawler">GitHub 源码</a>
+        <a href="https://github.com/liangke886/python-blog-homework/tree/main/exp5-crawler">GitHub 源码</a>
       </nav>
     </header>
 
     <div class="hero">
-      <div class="eyebrow">Python · 实验四 · 爬虫开发</div>
+      <div class="eyebrow">Python · 实验五 · 爬虫开发</div>
       <h1>静态网页爬虫：<br>从列表页到结构化 CSV</h1>
       <p class="lead">用 <code>requests</code> + <code>BeautifulSoup</code> 抓取博客园新闻列表，提取标题、发布时间、作者与链接，以 Vibe Coding 分步迭代流程开发，并重构为面向对象的 <code>NewsCrawler</code> 类。</p>
       <div class="hero-actions">
@@ -220,7 +220,7 @@ OpenAI、Claude撞车VP≠VNP！… | 2026-11-29 22:22 | itwriter | https://news
               <li><strong>路径可移植：</strong>输出路径基于 <code>__file__</code>，可从任意目录运行。</li>
             </ul>
           </div>
-          <pre class="file-tree"><code>exp4-crawler/
+          <pre class="file-tree"><code>exp5-crawler/
 ├─ crawler.py            # 主程序：NewsCrawler 类（静态方案，已运行验证）
 ├─ dynamic_crawler.py    # 进阶挑战：Selenium 动态渲染方案（继承复用）
 ├─ requirements.txt      # 依赖清单
@@ -239,9 +239,9 @@ OpenAI、Claude撞车VP≠VNP！… | 2026-11-29 22:22 | itwriter | https://news
           <p>在本目录执行 <code>python crawler.py</code>，实际控制台输出如下：</p>
           <pre><code>00:35:08 [INFO] 抓取成功: https://news.cnblogs.com/ (status=200, 长度=69205)
 [第 1 页] 解析到 30 条记录
-00:35:08 [INFO] 已写入 30 条到 .../exp4-crawler/result.csv
+00:35:08 [INFO] 已写入 30 条到 .../exp5-crawler/result.csv
 
-成功抓取 30 条新闻，已保存到: .../exp4-crawler/result.csv</code></pre>
+成功抓取 30 条新闻，已保存到: .../exp5-crawler/result.csv</code></pre>
           <p><code>result.csv</code> 前 5 条预览（UTF-8 带 BOM，Excel 可直接打开）：</p>
           <div class="table-wrap">
             <table>
@@ -296,7 +296,7 @@ OpenAI、Claude撞车VP≠VNP！… | 2026-11-29 22:22 | itwriter | https://news
 
     <footer>
       <div class="footer-row">
-        <span>Python 实验四 · 爬虫开发</span>
+        <span>Python 实验五 · 爬虫开发</span>
         <span><a href="../index.html">返回实验博客首页</a> · 更新于 2026-11-30</span>
       </div>
     </footer>

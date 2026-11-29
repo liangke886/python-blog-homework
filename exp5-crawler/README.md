@@ -1,4 +1,4 @@
-# 实验四：爬虫开发实验报告
+# 实验五：爬虫开发实验报告
 
 > 目标网站：[博客园新闻列表](https://news.cnblogs.com/)（公开新闻列表页，服务端渲染的静态 HTML）
 > 提取字段：文章标题（title）、发布时间（publish_time）、作者（author）、链接（link）
@@ -159,10 +159,10 @@ NewsCrawler
 
 ## 八、项目文件结构
 
-本实验统一放在 `exp4-crawler` 目录，与仓库中的其他实验（`exp3-doc-agent`、`list_tuple_set_lab`）隔离，单独维护：
+本实验统一放在 `exp5-crawler` 目录，与仓库中的其他实验（`exp3-doc-agent`、`list_tuple_set_lab`）隔离，单独维护：
 
 ```text
-exp4-crawler/
+exp5-crawler/
 ├─ crawler.py            # 主程序：NewsCrawler 类（静态页面方案，已运行验证）
 ├─ dynamic_crawler.py    # 进阶挑战：Selenium 动态渲染方案（继承复用，语法已校验）
 ├─ requirements.txt      # 依赖清单
@@ -187,9 +187,9 @@ python crawler.py
 ```text
 00:35:08 [INFO] 抓取成功: https://news.cnblogs.com/ (status=200, 长度=69205)
 [第 1 页] 解析到 30 条记录
-00:35:08 [INFO] 已写入 30 条到 .../exp4-crawler/result.csv
+00:35:08 [INFO] 已写入 30 条到 .../exp5-crawler/result.csv
 
-成功抓取 30 条新闻，已保存到: .../exp4-crawler/result.csv
+成功抓取 30 条新闻，已保存到: .../exp5-crawler/result.csv
 
 前 3 条预览：
   - 全球AI数学大会战！48小时攻破2400道难题，幕后竟是18岁少年 | 2026-11-29 22:27 | itwriter | https://news.cnblogs.com/n/846931/
