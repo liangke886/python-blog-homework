@@ -1,60 +1,55 @@
 # 实验一：Python Vibe Coding 实操
 
-> 本实验按课程考核要求完成两个考题：
-> 1. **Excel 报表生成脚本**（必做）—— 数据清洗 + 多维统计 + 多工作表输出；
-> 2. **FastAPI 记账接口** —— 增删查改中的新增/查询/汇总 + 参数校验 + 测试。
->
-> 全流程遵循「先澄清需求、再分步生成、每步运行验证、最后人工审查」的 Vibe Coding 工作流。
+本实验按课程考核要求完成两个考题：
 
----
+1. **考题一（必做）**：Excel 销售数据清洗与报表生成；
+2. **考题二**：FastAPI 简易记账接口。
 
-## 一、项目结构
+整个过程遵循「先写需求澄清清单 → 拆分任务交给 AI → 每步运行验证 → 人工审查」的 Vibe Coding 流程。
 
-```text
-exp1-vibe-coding/
-├─ src/
-│  ├─ excel_report.py        # 考题一：清洗 + 统计 + 生成 report.xlsx
-│  └─ ledger_api.py          # 考题二：FastAPI 记账服务（SQLite）
-├─ tests/
-│  ├─ conftest.py
-│  ├─ test_excel_report.py   # 正常 + 3 个异常用例
-│  └─ test_ledger_api.py     # 新增/校验/筛选分页/汇总
-├─ tools/
-│  └─ generate_sample_data.py# 生成含脏数据的样例 sales_raw.xlsx
-├─ data/
-│  └─ sales_raw.xlsx         # 样例原始数据（只读）
-├─ output/
-│  ├─ report.xlsx            # 运行产物：四工作表报表
-│  └─ run_log.txt            # 运行与测试结果记录
-├─ docs/
-│  ├─ 需求澄清清单.md
-│  ├─ AI协作过程记录.md
-│  └─ 复盘.md
-├─ requirements.txt
-├─ index.html                # GitHub Pages 实验报告
-└─ README.md
-```
+## 一、运行环境
 
-## 二、环境与安装
-
-- Python 3.10+（本项目在 3.11.9 验证）
-- 依赖：pandas、openpyxl、fastapi、uvicorn、pytest、httpx
+- Python >= 3.10（本机验证版本 3.11.9）
+- 安装依赖：
 
 ```bash
-cd exp1-vibe-coding
 pip install -r requirements.txt
+```
+
+也可以直接安装：
+
+```bash
+pip install pandas openpyxl fastapi uvicorn pytest httpx -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+## 二、目录说明
+
+```text
+实验一目录/
+├─ sales_raw.xlsx           # 样例原始数据（只读，含空值、重复行、负数量）
+├─ sales_report.py          # 考题一：清洗 + 统计 + 生成 report.xlsx
+├─ main_api.py              # 考题二：FastAPI 记账服务（SQLite）
+├─ test_sales_report.py     # 考题一测试：清洗规则与异常输入
+├─ test_api.py              # 考题二测试：新增、筛选分页、汇总、非法参数
+├─ report.xlsx              # 考题一运行产物（4 个工作表）
+├─ test_result.txt          # pytest 实际运行结果
+├─ requirement_clear.md     # 需求澄清清单
+├─ ai_process.md            # AI 协作过程记录
+├─ experiment_review.md     # 开发复盘
+├─ requirements.txt
+└─ README.md
 ```
 
 ## 三、考题一：Excel 报表生成脚本
 
 ### 3.1 清洗规则
 
-1. 删除关键字段（日期、销售员、产品、数量、单价、地区）缺失的行（含空值与纯空白字符串）；
-2. 剔除数量 ≤ 0 的异常行；
+1. 删除关键字段（日期、销售员、产品、数量、单价、地区）缺失的行，包含空值与纯空白字符串；
+2. 剔除数量 <= 0 的异常行；
 3. 按全字段去重；
-4. 计算销售额 = 数量 × 单价（保留 2 位小数）。
+4. 计算销售额 = 数量 × 单价。
 
-> 原始文件只读，所有结果写入 `output/report.xlsx`。
+> 原始文件只读，结果只写入同目录下的 `report.xlsx`，不会修改 `sales_raw.xlsx`。
 
 ### 3.2 输出工作表
 
@@ -63,137 +58,100 @@ pip install -r requirements.txt
 | 明细清洗后 | 清洗后的全部明细，附「销售额」列 |
 | 按销售员 | 销售员、销售额合计（降序） |
 | 按地区 | 地区、销售额合计（降序） |
-| 总览 | 有效明细行数、总销售额 |
+| 总览 | 有效明细行数、月度总销售额 |
 
 ### 3.3 运行
 
-```bash
-python tools/generate_sample_data.py   # 可选：重新生成样例数据
-python src/excel_report.py             # 默认读 data/sales_raw.xlsx，写 output/report.xlsx
-```
-
-也支持自定义路径：
+在实验一目录下执行：
 
 ```bash
-python src/excel_report.py --input data/sales_raw.xlsx --output output/report.xlsx
+python sales_report.py
 ```
 
-### 3.4 实际运行结果
+样例数据共 14 行，其中 2 行重复、2 行关键字段缺失、1 行销售员为空白、1 行负数量、1 行零数量；清洗后保留 **7 行**有效明细：
 
 ```text
-[完成] 报表已生成: output/report.xlsx
-  有效明细: 30 行
-  总销售额: 24024.90 元
-  按销售员:
-    张三: 8330.10 元
-    王五: 7255.50 元
-    李四: 5856.30 元
-    赵六: 2583.00 元
-  按地区:
-    西南: 9817.90 元
-    华北: 7797.00 元
-    华南: 5257.60 元
-    华东: 1152.40 元
+[完成]报表已生成：.../report.xlsx
+  有效明细：7 行
+  月度总销售额：829.00 元
+  按销售员：
+    张三: 414.00 元
+    李四: 200.00 元
+    赵六: 140.00 元
+    王五: 75.00 元
+  按地区：
+    桂林: 414.00 元
+    南宁: 215.00 元
+    梧州: 200.00 元
 ```
 
-样例数据共 37 行，其中 2 行重复、1 行销售员缺失、1 行单价缺失、1 行销售员为空白、1 行负数量、1 行零数量，清洗后保留 **30 行有效明细**。
+人工核对：按销售员合计 414 + 200 + 140 + 75 = 829.00；按地区合计 414 + 215 + 200 = 829.00，与总览月度总额一致。
 
-### 3.5 异常输入处理
-
-文件不存在、缺少必需字段、空文件、清洗后无有效数据时，脚本会输出中文可读错误并以非零码退出。例如：
-
-```text
-[错误] 缺少必需字段: 单价, 地区
-```
+文件不存在、缺少必需字段、空文件、清洗后无有效数据时，脚本会输出中文提示并停止，不会生成错误报表。
 
 ## 四、考题二：FastAPI 记账接口
 
 ### 4.1 启动服务
 
 ```bash
-uvicorn src.ledger_api:app --reload
+python main_api.py
 ```
 
-启动后访问 `http://127.0.0.1:8000/docs` 查看交互式接口文档。
-数据库默认写入 `data/ledger.db`，可用环境变量 `LEDGER_DB` 覆盖。
+启动后打开交互式接口文档：`http://127.0.0.1:8000/docs`
+
+数据库为同目录下的 `records.db`（SQLite）。
 
 ### 4.2 接口说明
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/records` | 新增流水：`amount>0`、`type∈{收入,支出}`、`date=YYYY-MM-DD`、`category` 非空 |
-| GET | `/records` | 按 `type`、`category`、`start_date`、`end_date` 筛选，`page`/`page_size` 分页 |
-| GET | `/summary` | 返回区间内 `income_total`、`expense_total`、`balance` |
+| POST | `/records` | 新增流水：金额 > 0、类型为收入/支出、日期为 YYYY-MM-DD、分类非空 |
+| GET | `/records` | 按类型、分类、日期区间筛选，支持 `page` / `page_size` 分页，返回 `total` |
+| GET | `/summary` | 返回区间内收入合计、支出合计与结余 |
 
 ### 4.3 调用示例
 
 ```bash
 # 新增
-curl -X POST http://127.0.0.1:8000/records \
-  -H "Content-Type: application/json" \
-  -d '{"amount":100,"type":"收入","category":"工资","date":"2026-11-01"}'
+curl -X POST http://127.0.0.1:8000/records -H "Content-Type: application/json" -d "{\"amount\":100,\"rtype\":\"收入\",\"category\":\"工资\",\"rdate\":\"2026-11-01\"}"
 
 # 查询（类型 + 分页）
-curl "http://127.0.0.1:8000/records?type=%E6%94%AF%E5%87%BA&page=1&page_size=10"
+curl "http://127.0.0.1:8000/records?rtype=%E6%94%AF%E5%87%BA&page=1&page_size=10"
 
 # 汇总
-curl "http://127.0.0.1:8000/summary?start_date=2026-11-01&end_date=2026-11-30"
+curl "http://127.0.0.1:8000/summary?date_start=2026-11-01&date_end=2026-11-30"
 ```
 
-### 4.4 结构化错误
+### 4.4 错误处理
 
-非法参数统一返回 4xx，结构如下：
-
-```json
-{
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "请求参数校验失败",
-    "details": [
-      {"type": "value_error", "loc": ["body", "amount"], "msg": "Input should be greater than 0"}
-    ]
-  }
-}
-```
-
-- 字段校验失败：422 `VALIDATION_ERROR`
-- 日期格式错误：400 `INVALID_DATE`
-- 日期区间倒置：400 `INVALID_RANGE`
+- 请求体字段非法（金额 <= 0、类型非法、日期格式错误、分类为空）：返回 422，响应体包含结构化 `detail`；
+- 查询参数非法（页码 < 1、`page_size` 超出 1~100、日期格式错误、日期区间倒置）：返回 4xx，响应体包含 `code` / `message`。
 
 ### 4.5 并发写入说明
 
-每次读写使用独立 SQLite 连接，并开启 WAL 模式与 30s busy timeout；进程内写操作额外用 `threading.Lock` 串行化，避免同一进程多线程并发写导致的竞争。
-跨进程场景依赖 SQLite WAL + 超时重试保证基本一致；更高并发可替换为 PostgreSQL。
+每次请求使用独立的 SQLite 连接，开启 WAL 模式并设置 10 秒 busy timeout；进程内写操作额外使用 `threading.Lock` 串行化。单进程并发写入不会错乱，跨进程场景由 SQLite 文件锁与超时机制提供基本保证。
 
 ## 五、测试
 
+在实验一目录下执行：
+
 ```bash
-python -m pytest -q
+python -m pytest -v
 ```
 
-结果：
-
-```text
-.................                                                        [100%]
-17 passed, 1 warning in 2.36s
-```
+实际结果：**16 passed**，完整输出见 `test_result.txt`。
 
 覆盖内容：
 
-- **考题一**：正常清洗与报表数值、缺失字段、空文件、无有效数据、原始文件未被修改；
-- **考题二**：新增成功、金额/类型/日期/分类校验失败、按类型/分类/日期筛选、分页、区间倒置、汇总结余。
+- 考题一：清洗规则（缺失值、空白值、负数量、零数量、重复行）、统计数值、文件不存在、空文件；
+- 考题二：新增成功、金额/类型/日期/分类校验失败、按类型/分类/日期筛选、分页、汇总统计、非法分页参数、日期区间倒置。
 
 ## 六、交付物对照
 
 | 考核要求 | 位置 |
 |----------|------|
-| 需求澄清清单 | `docs/需求澄清清单.md` |
-| 可运行源代码 + README | `src/`、本文件 |
-| 测试用例与运行结果 | `tests/`、`output/run_log.txt` |
-| AI 协作过程记录 | `docs/AI协作过程记录.md` |
-| 文字复盘 | `docs/复盘.md` |
-
-## 七、备注
-
-- 本目录为实验一独立目录，与仓库内其他实验（`exp3-doc-agent`、`exp5-crawler`、`list_tuple_set_lab`）互不影响。
-- 报告网页见 [`index.html`](index.html)。
+| 需求澄清清单 | `requirement_clear.md` |
+| 可运行源代码 + README | `sales_report.py`、`main_api.py`、本文件 |
+| 测试用例与运行结果 | `test_sales_report.py`、`test_api.py`、`test_result.txt` |
+| AI 协作过程记录 | `ai_process.md` |
+| 文字复盘 | `experiment_review.md` |

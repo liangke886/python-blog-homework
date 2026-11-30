@@ -1,5 +1,6 @@
 __pycache__/
-*.py[cod]
 .pytest_cache/
-data/ledger.db
-data/ledger.db-*
+*.pyc
+records.db
+records.db-wal
+records.db-shm
