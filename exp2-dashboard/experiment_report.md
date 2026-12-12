@@ -145,7 +145,7 @@
 
 ### 6.3 成果截图
 
-![电商销售数据看板](screenshots/dashboard.png)
+![电商销售数据看板](dashboard.png)
 
 ## 七、问题与解决方法
 

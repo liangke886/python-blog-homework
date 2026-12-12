@@ -7,7 +7,7 @@ from pandas.testing import assert_frame_equal
 from data_pipeline import calculate_metrics, clean_data, filter_sales_data
 
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parent
 RAW_PATH = BASE_DIR / "data" / "sales_raw.csv"
 CLEAN_PATH = BASE_DIR / "data" / "sales_clean.csv"
 INVALID_IDS = {

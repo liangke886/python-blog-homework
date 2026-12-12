@@ -38,7 +38,7 @@ Plotly 图表：5 个
 下载数据与看板汇总结果一致。
 
 六、成果截图
-文件：screenshots/dashboard.png
+文件：dashboard.png
 尺寸：1600 × 2440
 色彩模式：RGB
 截图包含数据概览、维度统计、趋势分析、多维分析和明细数据全部模块。

@@ -33,8 +33,8 @@ exp2-dashboard/
 ├── data/
 │   ├── sales_raw.csv            # 含待清洗记录的原始数据
 │   └── sales_clean.csv          # 看板使用的有效订单数据
-├── screenshots/dashboard.png    # 看板成品截图
-├── tests/test_data_pipeline.py  # 数据处理自动化测试
+├── dashboard.png                # 看板成品截图
+├── test_data_pipeline.py        # 数据处理自动化测试
 ├── test_result.txt              # 验证结果
 ├── experiment_report.md         # 实验报告
 └── requirements.txt             # Python 依赖
