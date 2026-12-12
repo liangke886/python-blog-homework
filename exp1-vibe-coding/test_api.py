@@ -112,3 +112,4 @@ def test_summary_invalid_range(client):
     )
     assert resp.status_code == 400
     assert resp.json()["detail"]["code"] == "INVALID_RANGE"
+

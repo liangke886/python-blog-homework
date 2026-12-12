@@ -29,3 +29,4 @@ test_sales_report.py::test_load_empty_file PASSED                        [100%]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ======================== 16 passed, 1 warning in 2.83s ========================
+

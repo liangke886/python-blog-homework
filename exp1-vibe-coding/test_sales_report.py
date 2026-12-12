@@ -51,3 +51,4 @@ def test_load_empty_file(tmp_path):
     pd.DataFrame(columns=KEY_COLS).to_excel(empty, index=False)
     with pytest.raises(ValueError, match="为空"):
         load_raw(empty)
+
